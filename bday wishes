@@ -1,0 +1,56 @@
+import tkinter as tk
+import random
+
+class BirthdayWishApp:
+    def __init__(self,root):
+        self.root=root
+        self.root.title('Birthday Wish App')
+        self.root.geometry('400x450')
+        self.root.configure(bg="#004d4d")
+
+        self.current_lines=[]
+        self.line_idx=0
+
+        self.wishes=[['Happy Birthday to you','Wishing you a fantastic day filled with joy!',
+                     'May all your dreams and wishes come true!'],
+                     ['Cheers to another year ', 'another year of learning and growing!','growing and achieving greatness!',
+                     'Hope your birthday is as awesome as you are!']]
+
+        self.card_frame=tk.Frame(self.root,bg="#008080")
+        self.card_frame.pack(padx=40,pady=40,expand=True,fill='both')
+        self.wish_lb=tk.Label(self.card_frame,text='',font=('Arial',14,'bold'),bg='#008080',fg='white',wraplength=290)
+        self.wish_lb.pack(expand=True)
+
+        self.wish_btn=tk.Button(self.root,text='Generate Wish',font=('Arial',13,'bold'),bg="#4f6c88",fg='white',command=self.gen_btn)
+        self.wish_btn.pack(pady=30)
+
+    def display_lines(self):
+        if self.line_idx<len(self.current_lines):
+          current_text=self.wish_lb.cget('text')
+          new_line=self.current_lines[self.line_idx]
+
+          if current_text=='':
+            self.wish_lb.config(text=new_line)
+          else:
+            self.wish_lb.config(text=current_text+'\n'+new_line)
+          self.line_idx+=1
+          self.root.after(1000,self.display_lines)
+
+        else:
+            self.wish_btn.config(state=tk.NORMAL)
+
+
+    def gen_btn(self):
+        self.wish_lb.config(text='')
+        self.current_lines=random.choice(self.wishes)
+        self.line_idx=0
+        self.wish_btn.config(state=tk.DISABLED)
+        self.display_lines()
+
+
+
+
+if __name__=='__main__':
+    window=tk.Tk()
+    app=BirthdayWishApp(window)
+    window.mainloop()
